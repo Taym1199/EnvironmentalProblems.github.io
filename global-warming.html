@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Global Warming | Environmental Problems</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Global Warming</h1>
+  <p>Explore the science, impacts, and test your knowledge through interaction</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="pollution.html">Pollution</a>
+  <a href="global-warming.html">Global Warming</a>
+  <a href="ozone.html">Ozone Layer</a>
+  <a href="extinction.html">Animal Extinction</a>
+  <a class="active" href="other-problems.html">Other Problems</a>
+  <a href="team.html">Team</a>
+</nav>
+
+<div class="container">
+
+  <!-- INTRO SECTION + IMAGE -->
+  <div class="section">
+    <div class="section-image">
+      <img src="global-warmin.jpg" alt="Global Warming Illustration">
+    </div>
+    <div class="section-content">
+      <h2>What is Global Warming?</h2>
+      <p>
+        Global warming refers to the long-term increase in Earth's average temperature caused mainly by human activities.
+        Greenhouse gases such as carbon dioxide trap heat in the atmosphere and disrupt the climate system.
+      </p>
+      <p>
+        Its consequences affect every continent: melting glaciers, rising sea levels, extreme weather events,
+        biodiversity loss, and serious threats to human societies.
+      </p>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE CLIMATE SIMULATOR -->
+  <div class="section">
+    <div class="section-content">
+      <h2>Interactive Climate Simulator</h2>
+      <p>Simulate temperature change and observe the impact on the planet:</p>
+
+      <div class="climate-box">
+        <div id="tempValue">+0.0 °C</div>
+
+        <div class="progress-container">
+          <div id="progressBar"></div>
+        </div>
+
+        <div style="margin-top: 15px;">
+          <button onclick="increaseTemp()">Increase Temperature</button>
+          <button onclick="decreaseTemp()">Decrease Temperature</button>
+        </div>
+
+        <p id="climateEffect"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINI GAME -->
+  <div class="section">
+    <div class="section-content">
+      <h2>Mini Game: Save the Planet 🌍</h2>
+      <p>Choose actions wisely:</p>
+
+      <div class="game">
+        <button onclick="goodAction()">Plant a Tree 🌱</button>
+        <button onclick="goodAction()">Ride a Bike 🚲</button>
+        <button onclick="badAction()">Waste Electricity ⚡</button>
+        <button onclick="badAction()">Throw Plastic 🧴</button>
+
+        <h3>Score: <span id="score">0</span></h3>
+        <p id="gameMessage"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="section">
+    <div class="section-content">
+      <h2>Quick Quiz</h2>
+      <p>Which gas contributes most to global warming?</p>
+
+      <button onclick="quizAnswer(false)">Oxygen (O₂)</button>
+      <button onclick="quizAnswer(true)">Carbon Dioxide (CO₂)</button>
+      <button onclick="quizAnswer(false)">Nitrogen (N₂)</button>
+
+      <p id="quizResult"></p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Environmental Awareness Project | Educational Website</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

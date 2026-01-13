@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ozone Layer Simulation | Environmental Problems</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Ozone Layer Simulation</h1>
+  <p>Visualize how human activities impact the ozone layer in real-time</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="pollution.html">Pollution</a>
+  <a href="global-warming.html">Global Warming</a>
+  <a class="active" href="ozone.html">Ozone Layer</a>
+  <a href="extinction.html">Animal Extinction</a>
+  <a href="other-problems.html">Other Problems</a>
+  <a href="team.html">Team</a>
+</nav>
+
+<div class="container">
+
+  <!-- SECTION IMAGE + TEXTE -->
+  <div class="section">
+    <div class="section-image">
+      <img src="ozone-layer.jpg" alt="Ozone Layer Illustration">
+    </div>
+    <div class="section-content">
+      <h2>What is the Ozone Layer?</h2>
+<p> The ozone layer protects life on Earth by absorbing harmful ultraviolet (UV) rays. The main causes of ozone layer déplétion are human made chemicals such as (CFCs) and other ozone depleting substances (released from aérosols, refrigerators, air conditioners ...). But we can protect the ozone layer by avoiding products that release harmful gases, using eco-friendly appliances, reducing air pollution properly maintaining refrigerators and air- conditioners and supporting laws and practices that limit ozone depleting substances </p> <p> This simulation lets you see in real-time how pollution affects ozone. </p>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE OZONE SIMULATION -->
+  <div class="section">
+    <div class="section-content">
+      <h2>Interactive Simulation</h2>
+      <p>Use the slider to control pollution. Watch the ozone layer react!</p>
+
+      <canvas id="ozoneCanvas2" width="600" height="400"></canvas>
+
+      <div class="controls">
+        <label for="pollutionSlider2">Pollution Level:</label>
+        <input type="range" id="pollutionSlider2" min="0" max="100" value="0">
+      </div>
+
+      <p id="ozoneText2">Ozone is healthy 🌍</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Environmental Awareness Project | Educational Website</p>
+</footer>
+
+<script src="ozone-simulation.js"></script>
+</body>
+</html>

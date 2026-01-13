@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Other Environmental Problems</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Other Environmental Problems</h1>
+  <p>Critical global issues that threaten the future of our planet</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="pollution.html">Pollution</a>
+  <a href="global-warming.html">Global Warming</a>
+  <a href="ozone.html">Ozone Layer</a>
+  <a href="extinction.html">Animal Extinction</a>
+  <a class="active" href="other-problems.html">Other Problems</a>
+  <a href="team.html">Team</a>
+</nav>
+
+<div class="container">
+
+  <!-- Deforestation -->
+  <div class="section flex-row">
+    <div class="section-image">
+      <img src="deforestation.jpg" alt="Deforestation">
+    </div>
+    <div class="section-content">
+      <h2>Deforestation</h2>
+      <p>
+        Deforestation : it’s a word we’ve all heard countless times in our childhood, 
+        but we probably never fully understood it. Does anyone here really know what it means?
+      </p>
+      <p>
+        I know not all of you do, so don’t worry. I’m here to help you understand it 
+        and reveal the real danger hidden behind the fog in your minds. Let’s start by breaking down the word.
+      </p>
+      <button onclick="toggleText('deforestationText')">Read More</button>
+      <p id="deforestationText" style="display:none; margin-top:15px;">
+        In reality, it’s made of two parts: “de” and “forestation.” The prefix “de” shows that 
+        something is being undone. Instead of planting trees for beauty and to help save the planet, 
+        people are cutting them down. With this harmful action, they aren’t just destroying nature—they’re 
+        also taking away our sources of fruit and shade. Deforestation is a serious cause of pollution, 
+        global warming, desertification, and soil erosion.<br><br>
+        Now that we understand what it implies, let’s define it properly: Deforestation is the large-scale 
+        clearing or removal of forests, usually caused by human activities such as cutting down trees 
+        for agriculture, logging, construction, or urban development. This process reduces the number 
+        of trees in an area, harms wildlife habitats, contributes to climate change, and disrupts ecosystems.<br><br>
+        So, congratulations, guys, you now know what deforestation really means. My mission here is over. 
+        Let’s all take care of the planet and work to save it!
+      </p>
+    </div>
+  </div>
+
+  <!-- Melting Ice Caps -->
+  <div class="section flex-row">
+    <div class="section-image">
+      <img src="icecaps.jpg" alt="Melting Ice Caps">
+    </div>
+    <div class="section-content">
+      <h2>Melting Ice Caps</h2>
+      <p>
+        Polar ice caps are melting faster than ever due to rising global temperatures. This contributes to 
+        extreme weather, habitat loss for polar species, and accelerates climate change.
+      </p>
+      <button onclick="toggleText('icecapsText')">Read More</button>
+      <p id="icecapsText" style="display:none; margin-top:15px;">
+        As the ice melts, sea levels rise, coastal communities face flooding, and ecosystems are disrupted. 
+        Even a small increase in global temperature can have massive impacts on our planet’s ice reserves.
+      </p>
+    </div>
+  </div>
+
+  <!-- Sea Level Rise -->
+  <div class="section flex-row">
+    <div class="section-image">
+      <img src="sealevel.jpg" alt="Sea Level Rise">
+    </div>
+    <div class="section-content">
+      <h2>Sea Level Rise</h2>
+      <p>
+        Sea levels are rising due to melting glaciers and thermal expansion of ocean water.
+      </p>
+      <button onclick="toggleText('sealevelText')">Read More</button>
+      <p id="sealevelText" style="display:none; margin-top:15px;">
+        Rising sea levels threaten coastal cities, destroy habitats, and increase the risk of natural disasters.
+        Millions of people are at risk, and urgent climate action is required to prevent further damage.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Environmental Awareness Project</p>
+</footer>
+
+<script>
+  function toggleText(id) {
+    const el = document.getElementById(id);
+    if(el.style.display === "none") {
+      el.style.display = "block";
+    } else {
+      el.style.display = "none";
+    }
+  }
+</script>
+
+</body>
+</html>

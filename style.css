@@ -1,0 +1,685 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BASE */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f7f9fc;
+  color: #222;
+  line-height: 1.8;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(to right, #0f766e, #115e59);
+  color: white;
+  padding: 70px 20px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+}
+
+header p {
+  opacity: 0.9;
+}
+
+/* NAV */
+nav {
+  background: #0f172a;
+  padding: 15px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: #38bdf8;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 60px 20px;
+}
+
+/* SECTION FLEX */
+.section {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 80px;
+}
+
+/* Section inversée (image gauche, texte droite) */
+.section.reverse {
+  flex-direction: row-reverse;
+}
+
+/* Texte */
+.section-content {
+  flex: 1;
+}
+
+.section-content h2 {
+  font-size: 2rem;
+  color: #0f766e;
+  margin-bottom: 15px;
+}
+
+.section-content p {
+  margin-bottom: 15px;
+  text-align: justify;
+}
+
+/* Image */
+.section-image {
+  flex: 1;
+}
+
+.section-image img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.section-image img:hover {
+  transform: scale(1.03);
+}
+
+/* Button */
+button {
+  background: #0f766e;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #115e59;
+}
+
+/* FOOTER */
+footer {
+  background: #0f172a;
+  color: #aaa;
+  text-align: center;
+  padding: 30px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .section,
+  .section.reverse {
+    flex-direction: column;
+  }
+}
+/* ACCORDION STYLE */
+.accordion {
+  background: #0f766e;
+  color: white;
+  cursor: pointer;
+  padding: 18px;
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  margin-top: 15px;
+  font-size: 1.1rem;
+  text-align: left;
+}
+
+.accordion:hover {
+  background: #115e59;
+}
+
+.panel {
+  padding: 0 20px;
+  background: white;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.panel p, .panel ul {
+  margin: 15px 0;
+}
+
+.panel ul {
+  padding-left: 20px;
+}
+
+/* CLIMATE SIMULATOR */
+.climate-box {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.progress-container {
+  background: #e5e7eb;
+  border-radius: 10px;
+  height: 20px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(to right, #38bdf8, #f97316, #dc2626);
+  transition: width 0.4s ease;
+}
+
+#tempValue {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+/* GAME + QUIZ FEEDBACK */
+#quizResult, #gameMessage, #climateEffect {
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+/* OZONE SIMULATION STYLISH */
+.ozone-simulation {
+  background: linear-gradient(to top, #001f3f, #005f7f);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  text-align: center;
+  margin-top: 20px;
+}
+
+#ozoneCanvas {
+  border-radius: 15px;
+  background: radial-gradient(circle at center, #000022 0%, #003366 70%);
+  display: block;
+  margin: 20px auto;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+.controls {
+  margin-top: 10px;
+}
+
+#pollutionSlider {
+  width: 100%;
+  margin-top: 5px;
+}
+
+#ozoneText {
+  font-weight: bold;
+  margin-top: 15px;
+  color: #00ffcc;
+  font-size: 1.2rem;
+  text-shadow: 1px 1px 3px #000;
+}
+/* SECTION FLEX (texte + image côte à côte) */
+.section {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 80px;
+}
+
+/* Texte */
+.section-content {
+  flex: 1;
+}
+
+.section-content h2 {
+  font-size: 2rem;
+  color: #0f766e;
+  margin-bottom: 15px;
+}
+
+.section-content p {
+  margin-bottom: 15px;
+  text-align: justify;
+}
+
+/* Image */
+.section-image {
+  flex: 1;
+}
+
+.section-image img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.section-image img:hover {
+  transform: scale(1.03);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .section {
+    flex-direction: column;
+  }
+}
+/* CLIMATE SIMULATOR */
+.climate-box {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.progress-container {
+  background: #e5e7eb;
+  border-radius: 10px;
+  height: 20px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(to right, #38bdf8, #f97316, #dc2626);
+  transition: width 0.4s ease;
+}
+
+#tempValue {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+/* GAME + QUIZ FEEDBACK */
+#quizResult, #gameMessage, #climateEffect {
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+/* ====== Animal Extinction Page ====== */
+.flex-row {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 60px;
+}
+
+.flex-row .section-image {
+  flex: 1;
+}
+
+.flex-row .section-content {
+  flex: 1;
+}
+
+.flex-row .section-image img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.flex-row .section-image img:hover {
+  transform: scale(1.02);
+}
+
+.section-content h2 {
+  font-size: 2rem;
+  color: #0f766e;
+  margin-bottom: 10px;
+}
+
+.section-content p {
+  margin-bottom: 10px;
+  text-align: justify;
+}
+
+/* ===== Team Members Simple & Filled ===== */
+.team-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  padding: 40px 0;
+}
+
+.team-section p {
+  grid-column: 1/-1; /* texte introductif sur toute la largeur */
+  text-align: center;
+  color: #ccc;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+.team-member {
+  background: #0f1f25;
+  color: #0f766e;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border-radius: 12px;
+  text-align: center;
+  padding: 25px 15px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.team-member:hover {
+  transform: translateY(-5px);
+  background: #115e59;
+  color: #fff;
+}
+
+/* ===== Other Problems Page (Deforestation, Ice Caps, Sea Level) ===== */
+
+/* Flex layout texte + image */
+.flex-row {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  margin-bottom: 80px;
+}
+
+/* Contenu texte */
+.flex-row .section-content {
+  flex: 1;
+}
+
+.flex-row .section-content h2 {
+  font-size: 2rem;
+  color: #0f766e;
+  margin-bottom: 15px;
+}
+
+.flex-row .section-content p {
+  margin-bottom: 15px;
+  text-align: justify;
+  color: #222;
+  line-height: 1.7;
+}
+
+/* Image */
+.flex-row .section-image {
+  flex: 1;
+}
+
+.flex-row .section-image img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.flex-row .section-image img:hover {
+  transform: scale(1.03);
+}
+
+/* Bouton Read More */
+.flex-row button {
+  background: #0f766e;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.flex-row button:hover {
+  background: #115e59;
+}
+
+/* Texte caché */
+.flex-row p[style*="display:none"] {
+  color: #333;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+/* Responsive mobile */
+@media (max-width: 900px) {
+  .flex-row {
+    flex-direction: column;
+  }
+
+  .flex-row .section-image,
+  .flex-row .section-content {
+    flex: unset;
+  }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BASE ===== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f5f7fa;
+  color: #1f2937;
+  line-height: 1.8;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: linear-gradient(to right, #0f766e, #115e59);
+  color: white;
+  padding: 80px 20px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+header h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  background: #0f172a;
+  padding: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 5px;
+  transition: background 0.3s, color 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 60px 20px;
+}
+
+/* ===== SECTION FLEX ===== */
+.section {
+  display: flex;
+  gap: 50px;
+  align-items: center;
+  margin-bottom: 80px;
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.section-content {
+  flex: 1;
+}
+
+.section-content h2 {
+  font-size: 2.2rem;
+  color: #0f766e;
+  margin-bottom: 15px;
+}
+
+.section-content p {
+  margin-bottom: 15px;
+  text-align: justify;
+  font-size: 1.05rem;
+}
+
+/* ===== SECTION IMAGE ===== */
+.section-image {
+  flex: 1;
+}
+
+.section-image img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.section-image img:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+/* ===== BUTTONS ===== */
+button {
+  background: #0f766e;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+  background: #115e59;
+  transform: translateY(-2px);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: #0f172a;
+  color: #aaa;
+  text-align: center;
+  padding: 35px;
+  font-size: 0.95rem;
+}
+
+/* ===== OZONE SIMULATION V2 ===== */
+.ozone-simulation2 {
+  margin-top: 30px;
+  text-align: center;
+  background: #e0f2f1;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+#ozoneCanvas2 {
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  max-width: 100%;
+  display: block;
+  margin: auto;
+}
+
+.controls {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.controls label {
+  font-weight: 600;
+  color: #0f766e;
+  font-size: 1.05rem;
+}
+
+#pollutionSlider2 {
+  width: 350px;
+  height: 10px;
+  border-radius: 5px;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+
+#ozoneText2 {
+  margin-top: 12px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #0f766e;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 950px) {
+  .section {
+    flex-direction: column-reverse;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 500px) {
+  nav a {
+    display: block;
+    margin: 8px 0;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  #pollutionSlider2 {
+    width: 90%;
+  }
+}
+
